@@ -57,12 +57,15 @@
 
 1. **₹0 / $0 Cost Model:**
    - Zero database, zero API compute, zero cloud storage costs. 100% static hosting on Vercel Free Tier.
-2. **Google AdSense Display Ads:**
-   - 4 High-CTR standard slots built into the architecture:
-     - Top Leaderboard (`728x90` / responsive)
+2. **Multi-Network Display Ads:**
+   - **Adsterra Network (Live & Active):** High-CPM 728×90 Leaderboard banner units live across the site (Unit Key: `916e9f25d6aa919ecb3bd1d2b2af619f`). Seamlessly embedded in isolated iframes, low $5 withdrawal threshold via PayPal/Bank transfer.
+   - **Google AdSense (Pre-Configured Fallback):** Architecture retains automatic fallback to Google AdSense once account reaches eligibility and custom domain/approval is completed.
+   - Placements:
+     - Top Leaderboard (`728×90` / responsive)
      - Mid-page In-Feed (`max-w-4xl`)
-     - Sidebar Rectangle (`300x250`)
-     - Mobile Sticky Anchor (activates automatically once approved)
+     - Sidebar Rectangle (`300×250`)
+     - Mobile Sticky Anchor (conditional auto-mount)
 3. **Organic Acquisition Channels:**
    - Programmatic Technical SEO (each tool page contains 400+ words of technical guides, browser compatibility tables, and JSON-LD schemas).
    - Developer Communities (Dev.to published backlink, Reddit `r/SideProject`, `r/webdev`).
+

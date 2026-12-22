@@ -67,12 +67,12 @@ html.light {
 ### 4.2 Split Workbench Hero
 - **Left Column (6 cols):**
   - Left-aligned title: `CSS & Canvas Code Studio`
-  - Integrated Search & Jump input
-  - Technical specs line with monospace metrics
+  - Technical specs line with monospace metrics (`20 Tools`, `100% Client-Side`, `Zero Dependencies`, `MIT License`)
 - **Right Column (6 cols):**
-  - Live interactive specimen lab flush with search controls
+  - Live interactive specimen lab
 
 ### 4.3 High-Density 4-Column Catalog
+- Placed below the top `AdBanner` inside `#tools-directory` with an inline search filter input (with clear button) alongside category tabs and live tool count, keeping filtered results visible in-viewport without scrolling.
 - Responsive breakdown:
   - Mobile: `grid-cols-1`
   - Tablet: `grid-cols-2`
@@ -89,3 +89,4 @@ html.light {
 4. **No Bouncy Transforms:** No `translateY(-3px)` or `hover:scale-105` on passive cards. Use crisp `border-color` transitions.
 5. **No Em Dashes (`—`):** Use colons (`:`) or hyphens (`-`) for clean technical formatting.
 6. **No "It's not X, it's Y" Copy:** Use direct, authoritative technical prose.
+7. **No Clunky Ad Network Labels:** Never print amateur/debug text like `"Sponsored Banner"` or `"Adsterra 728×90"` over ad units. Embed ads seamlessly in native-styled cards (`rounded-xl` with `p-2.5`) so they integrate into the design system without clutter.

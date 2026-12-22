@@ -44,6 +44,18 @@
   - Upgraded tools directory from 3-columns to a dense **4-column catalog** on wide screens.
 - **Complete AI Purge:** Removed all Sparkles icons, radial glowing orbs, bouncy transforms, and emojis from technical tags.
 
+### Phase 5: Adsterra Monetization Launch & Container Polish
+- Registered Adsterra publisher account (`RohitR2`) under domain `uxforge.vercel.app`.
+- Configured active 728×90 Leaderboard banner unit (Key: `916e9f25d6aa919ecb3bd1d2b2af619f`).
+- Implemented isolated `srcDoc` iframe architecture in `src/components/ads/AdBanner.tsx` to eliminate `document.write()` browser blocking and React hydration issues.
+- Deployed live to production and verified real ad impressions on `https://uxforge.vercel.app/`.
+- Conducted design polish: Removed clunky `"Sponsored Banner • Adsterra 728×90"` labels and divider lines, framing ads in seamless native cards (`rounded-xl` with `p-2.5`).
+- User successfully executed manual git pushes (`4a03b0c`, `7e094db`) to GitHub `origin main`.
+
+### Phase 6: Security Upgrade & Directory Search UX Refinement
+- Upgraded `next` and `eslint-config-next` to `^16.5.3` and ran `npm audit fix` (0 vulnerabilities).
+- Moved the tool directory search filter input from the Hero workbench (`src/app/page.tsx`) down to `#tools-directory` below `AdBanner`, alongside the category filter tabs and tool counter, so users see filtered results immediately without scrolling while keeping the Hero specs bar clean.
+
 ---
 
 ## 3. Critical Architectural Learnings & Invariants
@@ -54,5 +66,7 @@
    - Never use Turbopack locally on this machine due to blocked native SWC DLL bindings.
 2. **React Inline Style Shorthand Rule:**
    - Never mix shorthand `background` with longhand `backgroundImage`. Always use `backgroundColor` alongside `backgroundImage` to prevent DOM rerender reconciliation warnings.
-3. **Manual Push Commitment:**
+3. **Adsterra Sync Script Iframe Invariant:**
+   - Always encapsulate third-party sync ad scripts in an `<iframe>` with `srcDoc`. Do not inject them directly into React DOM tree or `next/script` without sandbox isolation.
+4. **Manual Push Commitment:**
    - All code edits must be verified locally by the user. The AI assistant must NEVER execute `git push` autonomously.

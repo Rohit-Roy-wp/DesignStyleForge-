@@ -100,3 +100,30 @@ DesignStyleForge/
    - Every tool page automatically injects `SoftwareApplication` and `FAQPage` rich schemas into `<head>` for Google search rich snippets.
 3. **Analytics & Web Vitals:**
    - Integrated with `@vercel/analytics` measuring LCP, FID, CLS, and INP without tracking cookies.
+
+---
+
+## 5. Monetization & Ad Serving Architecture
+
+### 5.1 Dual-Network Ad Engine (`AdBanner.tsx`)
+The platform supports automated, zero-config ad serving with an automated fallback hierarchy:
+
+```
+[ AdBanner Component Render ]
+               |
+      Is NEXT_PUBLIC_ADSENSE_CLIENT_ID & slotId present?
+              / \
+        YES  /   \  NO
+            v     v
+    [ Google AdSense ]      [ Adsterra Isolated Iframe ]
+    (adsbygoogle script)    (Key: 916e9f25d6aa919ecb3bd1d2b2af619f)
+                            (Zero document.write / DOM conflicts)
+```
+
+### 5.2 Isolated `srcDoc` Iframe Pattern
+- Adsterra's sync scripts employ legacy `atOptions` and `document.write()`. In modern Next.js client-side hydration, asynchronous external calls to `document.write` are automatically blocked by modern browsers.
+- **Architectural Solution:** The ad tag is encapsulated within an isolated HTML `<iframe>` using the `srcDoc` attribute.
+  - **Zero DOM Collision:** Eliminates namespace conflicts across multiple simultaneous banners.
+  - **Hydration Safe:** React renders a static `<iframe>` element without manipulating external third-party script nodes.
+  - **Responsive Embed:** Framed inside a sleek `rounded-xl` container with subtle padding and automated horizontal overflow containment for mobile viewports.
+

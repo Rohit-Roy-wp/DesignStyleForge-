@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   Search,
   Flame,
+  X,
 } from 'lucide-react';
 import { TOOLS_DATA } from '@/data/toolsData';
 import { AdBanner } from '@/components/ads/AdBanner';
@@ -77,18 +78,6 @@ export default function HomePage() {
                 Visual builders for frosted glass, glitch keyframes, tactile 3D elements, and generative canvas textures. Generates production-ready CSS and Tailwind snippets entirely inside your browser.
               </p>
 
-              {/* Fast Search & Jump Input */}
-              <div className="mt-6 relative max-w-lg">
-                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 forge-text-muted" />
-                <input
-                  type="text"
-                  placeholder="Search styles (e.g. Glassmorphism, Pixel Art, Scanlines)..."
-                  value={searchFilter}
-                  onChange={(e) => setSearchFilter(e.target.value)}
-                  className="w-full rounded-lg border border-[var(--app-card-border)] bg-[var(--app-card)] pl-10 pr-4 py-2.5 text-sm forge-text placeholder-[var(--app-text-muted)] focus:border-cyan-500 focus:outline-none transition-colors shadow-xs"
-                />
-              </div>
-
               {/* Technical Specifications Specs Bar */}
               <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono forge-text-muted border-t border-[var(--app-card-border)] pt-4">
                 <div className="flex items-center gap-1.5">
@@ -133,8 +122,9 @@ export default function HomePage() {
 
       {/* Tools Directory & Filter Section */}
       <section id="tools-directory" className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 py-8 md:py-10">
-        {/* Category Tabs (smooth horizontal scroll on mobile) */}
-        <div className="flex items-center justify-between gap-4 mb-6 border-b border-[var(--app-card-border)] pb-3">
+        {/* Directory Search & Filter Bar */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6 border-b border-[var(--app-card-border)] pb-4">
+          {/* Category Tabs (smooth horizontal scroll on mobile) */}
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
             <button
               onClick={() => setSelectedCategory('all')}
@@ -188,8 +178,32 @@ export default function HomePage() {
             </button>
           </div>
 
-          <div className="hidden sm:block text-xs font-mono forge-text-muted shrink-0">
-            Showing {filteredTools.length} tools
+          <div className="flex items-center gap-3 w-full lg:w-auto justify-between lg:justify-end">
+            <div className="relative flex-1 sm:w-72 lg:w-80">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 forge-text-muted pointer-events-none" />
+              <input
+                type="text"
+                placeholder="Filter styles (e.g. Glass, Pixel, CRT)..."
+                value={searchFilter}
+                onChange={(e) => setSearchFilter(e.target.value)}
+                aria-label="Filter tools by style or keyword"
+                className="w-full rounded-lg border border-[var(--app-card-border)] bg-[var(--app-card)] pl-9 pr-8 py-1.5 text-xs forge-text placeholder-[var(--app-text-muted)] focus:border-cyan-500 focus:outline-none transition-colors shadow-xs"
+              />
+              {searchFilter && (
+                <button
+                  type="button"
+                  onClick={() => setSearchFilter('')}
+                  aria-label="Clear filter"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 forge-text-muted hover:forge-text cursor-pointer"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
+
+            <div className="hidden sm:block text-xs font-mono forge-text-muted shrink-0">
+              Showing {filteredTools.length} tools
+            </div>
           </div>
         </div>
 

@@ -29,6 +29,7 @@
 5. **No Em Dashes (`—`):** Format technical titles with colons (`:`) or hyphens (`-`).
 6. **No Clashing Rainbow Gradients:** Keep base backgrounds deep slate/graphite, with a single surgical focal accent (Electric Cyan).
 7. **Widescreen Real Estate:** Always design for `max-w-[1600px]` with 4-column catalog density rather than 1280px narrow boxes.
+8. **No Clunky Ad Labels:** Never show debug text or network labels (e.g. `"Sponsored Banner"`, `"Adsterra • 728×90"`). Ad slots must render as sleek, seamless native cards matching the design system.
 
 ---
 
@@ -42,3 +43,5 @@
 3. **TypeScript Discipline:**
    - Maintain zero TypeScript errors across all 30 routes during static page generation.
    - Keep centralized data structures in `src/data/toolsData.ts`.
+4. **Third-Party Ad Script Encapsulation:**
+   - Synchronous ad scripts that use `document.write` or global window options (like Adsterra) MUST be isolated within an `<iframe>` using the `srcDoc` attribute. Never inject them directly into the React component tree or root layout.
