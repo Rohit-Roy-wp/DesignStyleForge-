@@ -18,6 +18,7 @@ import {
 import { TOOLS_DATA } from '@/data/toolsData';
 import { AdBanner } from '@/components/ads/AdBanner';
 import { HeroShowcase } from '@/components/home/HeroShowcase';
+import { HeroBackground } from '@/components/home/HeroBackground';
 import { ToolCardPreview } from '@/components/home/ToolCardPreview';
 
 const MARQUEE_ITEMS = [
@@ -60,8 +61,9 @@ export default function HomePage() {
   return (
     <main className="min-h-screen forge-bg forge-text selection:bg-cyan-500/30 overflow-x-hidden">
       {/* Studio Workbench Header (Left-Right Split Layout) */}
-      <section className="border-b border-[var(--app-card-border)] bg-[var(--app-bg)] py-8 md:py-10">
-        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden border-b border-[var(--app-card-border)] bg-[var(--app-bg)] py-8 md:py-10">
+        <HeroBackground />
+        <div className="relative z-10 mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Column: Direct Utility & Search Workbench */}
             <div className="lg:col-span-6 flex flex-col justify-center text-left">

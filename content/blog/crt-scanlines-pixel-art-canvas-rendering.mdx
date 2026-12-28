@@ -1,0 +1,38 @@
+---
+title: "Crisp Pixel Art & CRT Scanlines on HTML5 Canvas Without Blurry Scaling"
+description: "How imageSmoothingEnabled, devicePixelRatio, and CSS image-rendering work together to keep 8-bit sprites and retro scanlines razor sharp."
+category: "Canvas & Graphics"
+publishedAt: "2026-11-02"
+readTime: "5 min read"
+relatedToolName: "Grid Pixel Painter"
+relatedToolRoute: "/tools/pixel-art/"
+---
+
+## Stopping Bilinear Blur on Upscaled Sprites
+
+By default, HTML5 Canvas and browser `<img>` elements use bilinear filtering when scaling small artwork up. A `16x16` sprite drawn onto a `256x256` canvas turns into a muddy blur unless smoothing is explicitly turned off.
+
+```js
+const ctx = canvas.getContext('2d');
+if (ctx) {
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(spriteCanvas, 0, 0, 256, 256);
+}
+```
+
+```css
+/* On the <canvas> or exported <img> element */
+.pixel-art {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+```
+
+## Layering Non-Destructive CRT Scanlines
+
+Instead of baking dark horizontal lines permanently into every exported sprite, overlay scanlines using a `repeating-linear-gradient` pseudo-element or a dedicated compositing pass. That way, users can toggle scanline intensity without losing original pixel data.
+
+- Use `2px`–`4px` repeating intervals for authentic 240p/480p monitor spacing.
+- Keep scanline opacity between `0.15` and `0.35` so bright phosphor colors stay readable.
+- Pair with subtle RGB chromatic offset only on large display headlines, not small body text.
+

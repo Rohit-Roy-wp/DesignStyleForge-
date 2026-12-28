@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Wrench, Sun, Moon, Menu, X, Compass, Layers, Palette, Search } from 'lucide-react';
+import { Wrench, Sun, Moon, Menu, X, Compass, Layers, Palette, Search, BookOpen } from 'lucide-react';
 import { useTheme } from './ThemeProvider';
 import { TOOLS_DATA } from '@/data/toolsData';
 
@@ -77,6 +77,17 @@ export function Header() {
             >
               <Compass className="h-3.5 w-3.5 text-purple-400" />
               Typography
+            </Link>
+            <Link
+              href="/blog/"
+              className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 ${
+                pathname?.startsWith('/blog')
+                  ? 'text-cyan-500 font-bold bg-cyan-500/10 border border-cyan-500/20'
+                  : 'forge-text-muted hover:forge-text'
+              }`}
+            >
+              <BookOpen className="h-3.5 w-3.5 text-emerald-400" />
+              Guides
             </Link>
           </nav>
 
@@ -155,6 +166,13 @@ export function Header() {
               className="block rounded-lg px-3 py-2 text-sm font-medium forge-text hover:bg-[var(--app-bg-secondary)]"
             >
               Typography & Audio Labs
+            </Link>
+            <Link
+              href="/blog/"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block rounded-lg px-3 py-2 text-sm font-medium forge-text hover:bg-[var(--app-bg-secondary)]"
+            >
+              Guides &amp; Blog
             </Link>
           </div>
         )}

@@ -1,0 +1,22 @@
+---
+title: "Preventing Color Banding in Multi-Stop CSS Aurora Gradients"
+description: "Why smooth dark gradients show visible stripes on 8-bit displays, and how subtle SVG noise overlays and intermediate color stops eliminate banding."
+category: "CSS Architecture"
+publishedAt: "2026-11-19"
+readTime: "4 min read"
+relatedToolName: "Aurora Gradient Canvas"
+relatedToolRoute: "/tools/aurora/"
+---
+
+## Why Banding Happens on Dark Gradients
+
+Most monitors display 8 bits per color channel (`0–255`). When a dark gradient transitions slowly across `1200px` between two close values—like `#090a0f` to `#0f172a`—there are only a handful of discrete RGB steps available, creating visible contour stripes.
+
+## Two Reliable Fixes: Midpoint Stops & Micro-Dithering
+
+First, add intermediate color stops in a slightly different hue or luminance rather than a linear 2-stop fade. Second, layer an ultra-faint SVG `feTurbulence` noise texture at `3%–5%` opacity to dither the transition naturally.
+
+- Use 3 to 4 overlapping `radial-gradient()` layers with transparent edges.
+- Keep SVG grain opacity subtle (`0.03` to `0.05`) so it smooths bands without looking dusty.
+- Avoid animating `background-position` on huge gradients; animate `transform` on an oversized pseudo-element instead.
+

@@ -1,0 +1,45 @@
+---
+title: "Glassmorphism in Production: Fixing backdrop-filter Blur Performance & Safari Bugs"
+description: "Practical CSS engineering tips to keep backdrop-filter glassmorphism smooth at 60fps across Chrome, Firefox, and Safari without GPU frame drops."
+category: "CSS Architecture"
+publishedAt: "2026-10-18"
+readTime: "5 min read"
+relatedToolName: "Frosted Glass Builder"
+relatedToolRoute: "/tools/glassmorphism/"
+---
+
+## Why backdrop-filter Can Hurt Frame Rates
+
+Glassmorphism relies on `backdrop-filter: blur()` to sample and blur every pixel rendered behind a translucent surface. Unlike a static `box-shadow`, the browser must re-compute that Gaussian blur whenever content behind the glass scrolls or animates.
+
+When you stack multiple blurred layers or apply large blur radii (such as `32px` or `48px`) over video or heavy canvas elements, mobile GPUs can drop frames quickly.
+
+- Keep blur radius between `10px` and `18px` for cards and navbars.
+- Avoid nesting a `backdrop-filter` container inside another `backdrop-filter` container.
+- Promote sticky or animated glass surfaces to their own compositor layer when needed.
+
+## Safari Prefix & Fallback Pattern
+
+Older Safari builds require the `-webkit-backdrop-filter` prefix alongside standard `backdrop-filter`. Always pair it with a semi-opaque background fallback so text remains legible even if blur is disabled by reduced-transparency OS settings.
+
+```css
+.glass-panel {
+  background: rgba(15, 23, 42, 0.68);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-panel {
+    background: rgba(15, 23, 42, 0.94);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+```
+
+## Contrast & Legibility Checklist
+
+A frosted card only looks crisp when there is high-contrast geometry behind it, and text on top still meets WCAG AA (`4.5:1` for body text). Test your alpha opacity against both light and dark underlying sections before shipping.
+
